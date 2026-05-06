@@ -51,3 +51,16 @@ services:
       - ./prowlarr-config:/config
     ports: 
       - "9696:9696"
+
+  jellyfin:
+    image: lscr.io/linuxserver/jellyfin:latest
+    container_name: jellyfin
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ./jellyfin-config:/config
+      - ./data:/data # Montamos la misma carpeta data donde Radarr/Sonarr guardan los archivos
+    ports:
+      - "8096:8096"
